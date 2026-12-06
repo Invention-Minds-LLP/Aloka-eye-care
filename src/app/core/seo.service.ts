@@ -135,10 +135,12 @@ export const DOCTOR_LD = {
   '@type': 'Physician',
   '@id': SITE + '/#doctor',
   name: 'Dr. Aloka Hedau',
-  description: 'Senior Paediatric Ophthalmologist and Adult Strabismus Surgeon in Hyderabad.',
+  description:
+    'Paediatric Ophthalmologist and Adult Strabismus Surgeon, trained at Aravind Eye Hospital, Madurai, with more than 15 years of practice in Hyderabad. Founder of Dr. Aloka’s Eye Care.',
   image: DEFAULT_IMAGE,
   medicalSpecialty: ['Pediatric', 'Ophthalmology'],
-  hasCredential: ['DNB (Ophthalmology)', 'Fellow, Paediatric Ophthalmology', 'FICO (UK)'].map((name) => ({
+  award: 'Best Paper Award, AIOS 2025',
+  hasCredential: ['MBBS', 'DNB (Ophthalmology)', 'Fellowship in Paediatric Ophthalmology and Strabismus', 'FICO (UK)'].map((name) => ({
     '@type': 'EducationalOccupationalCredential',
     name,
   })),

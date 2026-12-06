@@ -3,30 +3,50 @@
 
 export const SOCIAL = {
   facebook: 'https://www.facebook.com/aloka.hedau.9',
-  instagram: 'https://www.instagram.com/dralokahedau/',
+  instagram: 'https://www.instagram.com/dralokaseyecare/',
   youtube: 'https://www.youtube.com/channel/UC10KBSvf9x6KtNIIPz8ynLg',
 } as const;
 
+/** Dr. Aloka's biography, as supplied by the doctor (December 2026). */
+export const BIO = [
+  'Dr. Aloka Hedau is a Paediatric Ophthalmologist and Adult Strabismus Surgeon, trained at Aravind Eye Hospital, Madurai, with more than 15 years of practice in Hyderabad.',
+  'She did her MBBS at Bharati Vidyapeeth Medical College, Pune (2000–2005), her DNB in Ophthalmology at Aravind Eye Hospital, Madurai (2007–2010), and a Paediatric Ophthalmology and Strabismus Fellowship at Aravind Eye Hospital, Madurai (2010–2012). She went on to work in various ophthalmology and paediatric hospitals in Hyderabad.',
+  'She did an observership in nystagmus management under Dr. Richard Hertle in 2014, and an observership at Great Ormond Street Children’s Hospital, London, in September 2026, under the aegis of Dr. Richard Bowman.',
+  'She is the founder of Dr. Aloka’s Eye Care, a specialised centre for paediatric eye care and adult strabismus in Hyderabad. She has presented at several national and international conferences, authored a chapter on paediatric eye care in an IAP publication, and received the Best Paper Award at AIOS 2025 for her research on HALT lenses in myopia control. She has also established a dedicated Myopia Clinic and started the SEVA School Screening Programme for community outreach.',
+] as const;
+
+export const INTERESTS = ['Complex squint', 'Ocular genetics', 'Preventive eye care'] as const;
+
 export const JOURNEY = [
-  { year: '2005', title: 'MBBS, Pune', body: 'Medical degree, and the start of a life in medicine.' },
+  { year: '2000–05', title: 'MBBS, Bharati Vidyapeeth Medical College, Pune', body: 'Medical degree, and the start of a life in medicine.' },
   {
-    year: '2007–09',
-    title: 'Ophthalmology at Aravind Eye Hospital, Madurai',
+    year: '2007–10',
+    title: 'DNB Ophthalmology, Aravind Eye Hospital, Madurai',
     body: 'Post-graduate training across cataract surgery, neuro-ophthalmology, cornea, refractive services, glaucoma and retina.',
   },
-  { year: 'Aravind years', title: 'Over 100 eye camps', body: 'Eye camps in rural Tamil Nadu, taking care to families who could not reach a hospital.' },
   { year: '2010', title: 'FICO', body: 'Conferred by the International Council of Ophthalmology.' },
   {
-    year: '2010–11',
-    title: 'Fellowship: paediatric ophthalmology & adult squint',
+    year: '2010–12',
+    title: 'Fellowship: Paediatric Ophthalmology & Strabismus, Aravind',
     body: 'Complex squint and nystagmus surgery, low vision rehabilitation and paediatric cataract surgery.',
   },
   {
     year: 'Since 2012',
-    title: 'Chief Paediatric Ophthalmologist in Hyderabad',
-    body: 'At Care Hospitals, Vasan Eye Care and Win Vision Eye Hospitals, known for a friendly, approachable way with children and parents alike.',
+    title: 'Practice in Hyderabad',
+    body: 'In various ophthalmology and paediatric hospitals in Hyderabad, known for a friendly, approachable way with children and parents alike.',
   },
-  { year: '2015', title: 'Nystagmus surgery training', body: 'Special training with Dr. Richard Hertle.' },
+  { year: '2014', title: 'Observership in nystagmus management', body: 'Under Dr. Richard Hertle.' },
+  {
+    year: 'Founder',
+    title: 'Dr. Aloka’s Eye Care',
+    body: 'A specialised centre for paediatric eye care and adult strabismus in Hyderabad, with a dedicated Myopia Clinic and the SEVA School Screening Programme.',
+  },
+  { year: '2025', title: 'Best Paper Award, AIOS 2025', body: 'For her research on HALT lenses in myopia control.' },
+  {
+    year: 'Sept 2026',
+    title: 'Observership at Great Ormond Street Children’s Hospital, London',
+    body: 'Under the aegis of Dr. Richard Bowman.',
+  },
 ] as const;
 
 export const AFFILIATIONS = ['Rainbow Hospitals', 'Little Star Children’s Hospital', 'Apollo Cradle', 'Win Vision Eye Hospitals'] as const;

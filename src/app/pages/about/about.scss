@@ -373,7 +373,95 @@
   transition-delay: var(--delay, 0s), var(--delay, 0s), 0s, 0s;
 }
 
+/* ---------- Biography ---------- */
+.bio__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+.bio__text {
+  margin-top: 1.4rem;
+  display: grid;
+  gap: 1.1rem;
+  max-width: 64ch;
+  p {
+    font-size: var(--step-3);
+    line-height: 1.75;
+    color: var(--ink-soft);
+  }
+  p:first-child {
+    color: var(--ink);
+    font-weight: 600;
+  }
+}
+.bio__side {
+  display: grid;
+  gap: 1.1rem;
+  position: sticky;
+  top: 6.5rem;
+}
+.bio__card {
+  padding: 1.5rem;
+  border-radius: 20px;
+  background: linear-gradient(160deg, var(--teal) 0%, var(--teal-2) 60%, var(--teal-3) 100%);
+  color: #fff;
+  box-shadow: 0 30px 60px -38px rgb(10 70 73 / 0.85);
+}
+.bio__label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #b9e0db;
+}
+.bio__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+  li {
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.14);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3);
+    font-weight: 700;
+  }
+}
+.bio__hl {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  li {
+    display: grid;
+    gap: 0.2rem;
+    padding: 1rem 1.2rem 1rem 1.35rem;
+    border-radius: 16px;
+    background: var(--mint);
+    border-left: 4px solid var(--orange);
+  }
+  b {
+    font-weight: 800;
+    color: var(--teal);
+  }
+  span {
+    font-size: var(--step-small);
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+}
+
 @media (max-width: 1000px) {
+  .bio__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bio__side {
+    position: static;
+  }
   .hospitals {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

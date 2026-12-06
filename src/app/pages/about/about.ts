@@ -10,7 +10,7 @@ import { Rings } from '../../shared/rings';
 import { SiteFooter } from '../../shared/site-footer';
 import { PageBar } from '../blog/page-bar';
 import { CLINIC, VOICES } from '../home/home.content';
-import { AFFILIATIONS, JOURNEY } from '../pages.content';
+import { AFFILIATIONS, BIO, INTERESTS, JOURNEY } from '../pages.content';
 
 @Component({
   selector: 'app-about',
@@ -22,6 +22,8 @@ import { AFFILIATIONS, JOURNEY } from '../pages.content';
 export default class About {
   protected readonly clinic = CLINIC;
   protected readonly journey = JOURNEY;
+  protected readonly bio = BIO;
+  protected readonly interests = INTERESTS;
   protected readonly affiliations = AFFILIATIONS;
   protected readonly voices = VOICES;
   /** 0..1, how far the career line has drawn. */
@@ -32,7 +34,7 @@ export default class About {
     inject(SeoService).set({
       title: 'Dr. Aloka Hedau, Paediatric Ophthalmologist & Squint Surgeon in Hyderabad | About',
       description:
-        'Meet Dr. Aloka Hedau: senior paediatric ophthalmologist and adult squint surgeon in Kukatpally, Hyderabad. Aravind-trained, FICO (UK), 20+ years of experience.',
+        'Meet Dr. Aloka Hedau: senior paediatric ophthalmologist and adult squint surgeon in Kukatpally, Hyderabad. Aravind-trained, 15+ years of practice in Hyderabad, Best Paper Award at AIOS 2025.',
       path: '/about-us/',
       type: 'website',
       jsonLd: [breadcrumbs(['About Dr. Aloka', '/about-us/'])],

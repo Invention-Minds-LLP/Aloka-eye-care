@@ -7,7 +7,9 @@ import { ParallaxDirective } from '../../shared/parallax.directive';
 import { Rings } from '../../shared/rings';
 import { SiteFooter } from '../../shared/site-footer';
 import { PageBar } from '../blog/page-bar';
+import { GoogleReviews } from './google-reviews';
 import { CLINIC } from './home.content';
+import { SocialVideos } from './social-videos';
 
 const clamp = (v: number, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
 const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
@@ -20,7 +22,7 @@ const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) /
 @Component({
   selector: 'app-home',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [PageBar, SiteFooter, MobileBookBar, RouterLink, Rings, ParallaxDirective],
+  imports: [PageBar, SiteFooter, MobileBookBar, RouterLink, Rings, ParallaxDirective, GoogleReviews, SocialVideos],
   templateUrl: './home.html',
 })
 export default class Home {

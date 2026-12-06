@@ -26,6 +26,10 @@ export const CLINIC = {
    *  from public/embed/google-reviews.html. The ID is the one in the widget's dashboard address.
    *  Empty = not set up; the section then shows links to Google. */
   elfsightReviewsApp: '2d46555a-8298-43ea-b907-9451ccce37f7',
+  /** Elfsight "Instagram Feed" and "YouTube Gallery" widgets for the videos section (same embed page).
+   *  Paste each widget's ID here; empty = the section shows buttons to the profiles instead. */
+  elfsightInstagramApp: 'dd987398-ca9f-4c93-98a6-8e8e0fb721ac',
+  elfsightYoutubeApp: '2f58e6b6-dd31-4796-b968-0ff65c07a98c',
 } as const;
 
 /** Mon–Sat 10:00–17:00, Sunday closed. Index matches Date#getDay(). */
@@ -47,12 +51,12 @@ export const SIGNS = [
 ] as const;
 
 export const TIMELINE = [
-  { year: '2005', text: 'MBBS, Pune' },
-  { year: '2007–09', text: 'Post-graduation in Ophthalmology, Aravind Eye Hospital, Madurai' },
-  { year: '2010', text: 'FICO, conferred by the International Council of Ophthalmology' },
-  { year: '2010–11', text: 'Fellowship in Paediatric Ophthalmology and Adult Squint, Aravind' },
-  { year: '2012', text: 'Chief Paediatric Ophthalmologist in Hyderabad: Care Hospitals, Vasan Eye Care, Win Vision' },
-  { year: '2015', text: 'Special training in Nystagmus Surgery with Dr. Richard Hertle' },
+  { year: '2000–05', text: 'MBBS, Bharati Vidyapeeth Medical College, Pune' },
+  { year: '2007–10', text: 'DNB Ophthalmology, Aravind Eye Hospital, Madurai' },
+  { year: '2010–12', text: 'Fellowship in Paediatric Ophthalmology and Strabismus, Aravind' },
+  { year: '2014', text: 'Observership in nystagmus management under Dr. Richard Hertle' },
+  { year: '2025', text: 'Best Paper Award, AIOS 2025, for research on HALT lenses in myopia control' },
+  { year: '2026', text: 'Observership at Great Ormond Street Children’s Hospital, London, under Dr. Richard Bowman' },
 ] as const;
 
 export const THERAPY = [
@@ -184,7 +188,7 @@ export const EQUIPMENT: Equipment[] = [
 export const TRUST = [
   {
     title: 'Trained at Aravind, Madurai',
-    body: 'Post-graduation and fellowship at Aravind Eye Hospital, Madurai; FICO (UK); nystagmus surgery training with Dr. Richard Hertle.',
+    body: 'DNB and fellowship at Aravind Eye Hospital, Madurai; observerships with Dr. Richard Hertle and at Great Ormond Street, London.',
   },
   {
     title: 'Names you already trust',

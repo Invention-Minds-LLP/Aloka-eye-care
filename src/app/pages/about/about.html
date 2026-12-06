@@ -11,14 +11,15 @@
         <span class="eyebrow hero-eyebrow">About the doctor</span>
         <h1 id="about-title">Dr. Aloka Hedau, paediatric ophthalmologist in Hyderabad</h1>
         <p class="page-hero__lede">
-          A senior paediatric ophthalmologist and adult strabismus (squint) surgeon, practising in Hyderabad since 2012. Known for a
-          friendly, approachable way with children and parents alike, and for the surgical care behind it.
+          A paediatric ophthalmologist and adult strabismus (squint) surgeon, trained at Aravind Eye Hospital, Madurai, with more than
+          15 years of practice in Hyderabad. Founder of Dr. Aloka’s Eye Care.
         </p>
         <ul class="creds" aria-label="Qualifications">
+          <li>MBBS</li>
           <li>DNB (Ophthalmology)</li>
-          <li>Fellow, Paediatric Ophthalmology</li>
+          <li>Fellow, Paediatric Ophthalmology &amp; Strabismus</li>
           <li>FICO (UK)</li>
-          <li>20+ years of experience</li>
+          <li>15+ years in Hyderabad</li>
         </ul>
         <div class="page-hero__actions">
           <a class="btn-book" [href]="clinic.bookingHref" target="_blank" rel="noopener">Book with Dr. Aloka <app-icon name="arrow" /></a>
@@ -48,16 +49,46 @@
     </div>
   </section>
 
+  <!-- Her biography, in her own words -->
+  <section class="section section--paper bio"aria-labelledby="bio-title">
+    <div class="wrap bio__grid">
+      <div>
+        <span class="eyebrow" appReveal>Biography</span>
+        <h2 id="bio-title" class="section__title" appReveal style="--delay: 0.09s">About Dr. Aloka Hedau</h2>
+        <div class="bio__text">
+          @for (p of bio; track $index; let i = $index) {
+            <p appReveal [style.--delay]="0.12 + i * 0.06 + 's'">{{ p }}</p>
+          }
+        </div>
+      </div>
+      <aside class="bio__side" appReveal style="--delay: 0.18s" aria-label="Highlights">
+        <div class="bio__card">
+          <p class="bio__label">Main areas of interest</p>
+          <ul class="bio__tags">
+            @for (t of interests; track t) {
+              <li>{{ t }}</li>
+            }
+          </ul>
+        </div>
+        <ul class="bio__hl">
+          <li><b>Best Paper Award</b><span>AIOS 2025, for research on HALT lenses in myopia control</span></li>
+          <li><b>Great Ormond Street, London</b><span>Observership, September 2026, under Dr. Richard Bowman</span></li>
+          <li><b>Nystagmus management</b><span>Observership under Dr. Richard Hertle, 2014</span></li>
+          <li><b>SEVA School Screening Programme</b><span>Community outreach she started, alongside a dedicated Myopia Clinic</span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
   <!-- The journey: a line that draws as you read, lighting each milestone -->
-  <section class="section section--paper" aria-labelledby="journey-title">
+  <section class="section" aria-labelledby="journey-title">
     <app-rings [appParallax]="0.12" style="width: 440px; height: 440px; right: -180px; top: -80px; --op: 0.5" />
     <div class="wrap journey">
       <div class="journey__intro">
         <span class="eyebrow" appReveal>Her journey</span>
         <h2 id="journey-title" class="section__title" appReveal style="--delay: 0.09s">From Aravind to Hyderabad</h2>
         <p class="section__lede" appReveal style="--delay: 0.18s">
-          Training at one of India's best-known eye hospitals, years of eye camps in rural Tamil Nadu, and more than a decade leading
-          paediatric eye care in Hyderabad.
+          Training at one of India's best-known eye hospitals, more than 15 years of practice in Hyderabad, and a clinic of her own.
         </p>
       </div>
       <ol class="timeline" #line [style.--drawn]="drawn()">
@@ -100,7 +131,7 @@
         </div>
         <div appReveal style="--delay: 0.18s">
           <dt>1 book chapter</dt>
-          <dd>on eye examination in paediatrics</dd>
+          <dd>on paediatric eye care, in an IAP publication</dd>
         </div>
       </dl>
     </div>

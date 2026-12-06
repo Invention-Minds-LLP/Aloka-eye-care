@@ -3,12 +3,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- shown inside the home page's reviews section; not a page of its own -->
+    <!-- Hosts one Elfsight widget (Google reviews, Instagram feed, YouTube gallery) inside the home page; not a page of its own -->
     <meta name="robots" content="noindex" />
-    <!-- must match the site's dark scheme, or the browser paints the frame solid white -->
+    <!-- must match the widgets' dark theme, or the browser paints the frame solid white -->
     <meta name="color-scheme" content="dark" />
-    <title>Google reviews · Dr. Aloka's Eye Care</title>
-    <!-- links in the widget (to Google, to reviewers) leave the frame and open in a new tab -->
+    <title>Dr. Aloka's Eye Care · embedded widget</title>
+    <!-- links in the widget (to Google, Instagram, YouTube) leave the frame and open in a new tab -->
     <base target="_blank" />
     <style>
       html,
@@ -28,7 +28,14 @@
     <script>
       // The Elfsight widget ID comes from the parent page (?app=…); accept only an ID's shape.
       (function () {
-        var id = new URLSearchParams(location.search).get('app') || '';
+        var q = new URLSearchParams(location.search);
+        var id = q.get('app') || '';
+        // light-themed widgets (Instagram, YouTube) pass ?theme=light, so the frame is not painted dark behind them
+        if (q.get('theme') === 'light') {
+          document.documentElement.style.colorScheme = 'light';
+          document.body.style.colorScheme = 'light';
+          document.querySelector('meta[name="color-scheme"]').content = 'light';
+        }
         if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id)) return;
         var box = document.createElement('div');
         box.className = 'elfsight-app-' + id;
@@ -38,7 +45,7 @@
         s.async = true;
         document.body.appendChild(s);
 
-        // Tell the home page how tall the reviews are, so the frame fits them with no inner scrollbar.
+        // Tell the parent page how tall the widget is, so the frame fits it with no inner scrollbar.
         if (window.parent === window) return;
         var last = 0;
         function report() {
