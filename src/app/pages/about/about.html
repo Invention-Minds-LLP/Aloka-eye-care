@@ -57,25 +57,21 @@
         <h2 id="bio-title" class="section__title" appReveal style="--delay: 0.09s">About Dr. Aloka Hedau</h2>
         <div class="bio__text">
           @for (p of bio; track $index; let i = $index) {
-            <p appReveal [style.--delay]="0.12 + i * 0.06 + 's'">{{ p }}</p>
+            <p appReveal [style.--delay]="0.1 + i * 0.04 + 's'" [innerHTML]="p"></p>
           }
         </div>
       </div>
-      <aside class="bio__side" appReveal style="--delay: 0.18s" aria-label="Highlights">
-        <div class="bio__card">
-          <p class="bio__label">Main areas of interest</p>
-          <ul class="bio__tags">
-            @for (t of interests; track t) {
-              <li>{{ t }}</li>
-            }
-          </ul>
-        </div>
-        <ul class="bio__hl">
-          <li><b>Best Paper Award</b><span>AIOS 2025, for research on HALT lenses in myopia control</span></li>
-          <li><b>Great Ormond Street, London</b><span>Observership, September 2026, under Dr. Richard Bowman</span></li>
-          <li><b>Nystagmus management</b><span>Observership under Dr. Richard Hertle, 2014</span></li>
-          <li><b>SEVA School Screening Programme</b><span>Community outreach she started, alongside a dedicated Myopia Clinic</span></li>
-        </ul>
+      <aside class="bio__side" aria-label="At a glance">
+        @for (l of bioLists; track l.title; let i = $index) {
+          <section class="bio__list" [class.bio__list--teal]="i === 3" appReveal [style.--delay]="0.12 + i * 0.08 + 's'">
+            <h3>{{ l.title }}</h3>
+            <ul>
+              @for (it of l.items; track it) {
+                <li>{{ it }}</li>
+              }
+            </ul>
+          </section>
+        }
       </aside>
     </div>
   </section>

@@ -186,12 +186,39 @@
     outline-offset: 4px;
   }
 }
-/* product shots on white: show the whole machine */
+/* product shots on white: show the whole machine, with room under it for the caption
+   (fixed insets, not % padding, which follows the tile's width and shrank the photo on wide tiles) */
 .tile--kit .tile__btn {
-  background: var(--paper);
+  background: #fff;
   img {
+    inset: 1.25rem 1.5rem 4rem;
+    width: calc(100% - 3rem);
+    height: calc(100% - 5.25rem);
     object-fit: contain;
-    padding: 4% 6% 18%;
+    object-position: 50% 50%;
+  }
+}
+/* the equipment album: the machines side by side, same size */
+.grid.grid--kit {
+  grid-auto-rows: clamp(320px, 86vw, 400px);
+}
+/* phones: captions wrap to two lines, so leave them more room */
+@media (max-width: 519px) {
+  .tile--kit .tile__btn img {
+    inset: 1rem 1rem 5.25rem;
+    width: calc(100% - 2rem);
+    height: calc(100% - 6.25rem);
+  }
+}
+@media (min-width: 520px) {
+  .grid.grid--kit {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: clamp(300px, 36vw, 420px);
+  }
+  .grid--kit .tile--wide,
+  .grid--kit .tile--lead {
+    grid-column: auto;
+    grid-row: auto;
   }
 }
 .tile__cap {

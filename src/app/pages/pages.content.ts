@@ -7,15 +7,53 @@ export const SOCIAL = {
   youtube: 'https://www.youtube.com/channel/UC10KBSvf9x6KtNIIPz8ynLg',
 } as const;
 
-/** Dr. Aloka's biography, as supplied by the doctor (December 2026). */
+/**
+ * Dr. Aloka's biography, word for word as she supplied it (December 2026), one paragraph per line, with her bold.
+ * Only edits: the stray ";" after the first line, and Dr. Richard Hertle's name (written "Hetle").
+ * Trusted, fixed HTML (bound with [innerHTML]); keep it to <b>.
+ */
 export const BIO = [
-  'Dr. Aloka Hedau is a Paediatric Ophthalmologist and Adult Strabismus Surgeon, trained at Aravind Eye Hospital, Madurai, with more than 15 years of practice in Hyderabad.',
-  'She did her MBBS at Bharati Vidyapeeth Medical College, Pune (2000–2005), her DNB in Ophthalmology at Aravind Eye Hospital, Madurai (2007–2010), and a Paediatric Ophthalmology and Strabismus Fellowship at Aravind Eye Hospital, Madurai (2010–2012). She went on to work in various ophthalmology and paediatric hospitals in Hyderabad.',
-  'She did an observership in nystagmus management under Dr. Richard Hertle in 2014, and an observership at Great Ormond Street Children’s Hospital, London, in September 2026, under the aegis of Dr. Richard Bowman.',
-  'She is the founder of Dr. Aloka’s Eye Care, a specialised centre for paediatric eye care and adult strabismus in Hyderabad. She has presented at several national and international conferences, authored a chapter on paediatric eye care in an IAP publication, and received the Best Paper Award at AIOS 2025 for her research on HALT lenses in myopia control. She has also established a dedicated Myopia Clinic and started the SEVA School Screening Programme for community outreach.',
+  '<b>Dr. Aloka Hedau</b> is a Pediatric Ophthalmologist and Adult Strabismus Surgeon, trained at Aravind Eye Hospital, Madurai, with more than 15 years of practice in Hyderabad.',
+  'She did her MBBS from Bharati Vidyapeeth Medical College, Pune (2000-2005) and DNB in Ophthalmology from Aravind Eye hospital, Madurai (2007-2010) and Pediatric Ophthalmology and Strabismus Fellowship from Aravind Eye Hospital, Madurai (2010-2012).',
+  'She went on to work in various Ophthalmology and Pediatric Hospitals in Hyderabad.',
+  'She did an observership for Nystagmus management under Dr Richard Hertle in 2014.',
+  'She did an observership at Great Ormond Street Childrens hospital, London in September 2026 under the aegis of Dr Richard Bowman.',
+  'She is the founder of <b>Dr. Aloka’s Eye Care</b>, a specialized centre for pediatric eye care and adult strabismus in Hyderabad.',
+  'She has presented at several National and International conferences, authored a chapter on pediatric eye care in an IAP publication, and received the <b>Best Paper Award at AIOS 2025</b> for her research on HALT lenses in myopia control.',
+  'She has also established a dedicated <b>Myopia Clinic</b> and initiated the <b>SEVA School Screening Programme</b> for community outreach.',
+  'Her main areas of interest are Complex Squint, Ocular Genetics and Preventive Eye Care',
 ] as const;
 
-export const INTERESTS = ['Complex squint', 'Ocular genetics', 'Preventive eye care'] as const;
+/** The same facts as bullet lists beside the biography (her wording, shortened to list items). */
+export const BIO_LISTS = [
+  {
+    title: 'Education',
+    items: [
+      'MBBS, Bharati Vidyapeeth Medical College, Pune (2000-2005)',
+      'DNB in Ophthalmology, Aravind Eye Hospital, Madurai (2007-2010)',
+      'Pediatric Ophthalmology and Strabismus Fellowship, Aravind Eye Hospital, Madurai (2010-2012)',
+    ],
+  },
+  {
+    title: 'Achievements',
+    items: [
+      'Best Paper Award at AIOS 2025 for her research on HALT lenses in myopia control',
+      'Founder of Dr. Aloka’s Eye Care',
+      'Established a dedicated Myopia Clinic',
+      'Initiated the SEVA School Screening Programme for community outreach',
+      'Authored a chapter on pediatric eye care in an IAP publication',
+      'Presented at several National and International conferences',
+    ],
+  },
+  {
+    title: 'Observerships',
+    items: [
+      'Great Ormond Street Childrens hospital, London, September 2026, under the aegis of Dr Richard Bowman',
+      'Nystagmus management under Dr Richard Hertle, 2014',
+    ],
+  },
+  { title: 'Main areas of interest', items: ['Complex Squint', 'Ocular Genetics', 'Preventive Eye Care'] },
+] as const;
 
 export const JOURNEY = [
   { year: '2000–05', title: 'MBBS, Bharati Vidyapeeth Medical College, Pune', body: 'Medical degree, and the start of a life in medicine.' },

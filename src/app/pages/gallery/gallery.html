@@ -50,7 +50,7 @@
           <h2 class="section__title" [id]="a.id + '-title'" appReveal>{{ a.title }}</h2>
           <p class="album__lede" appReveal style="--delay: 0.09s">{{ a.lede }}</p>
         </header>
-        <ul class="grid">
+        <ul class="grid" [class.grid--kit]="a.id === 'equipment'">
           @for (p of a.photos; track p.src; let i = $index) {
             <li
               class="tile"

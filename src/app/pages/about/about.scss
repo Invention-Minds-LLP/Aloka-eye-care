@@ -397,61 +397,51 @@
 }
 .bio__side {
   display: grid;
-  gap: 1.1rem;
-  position: sticky;
-  top: 6.5rem;
+  gap: 1rem;
 }
-.bio__card {
-  padding: 1.5rem;
-  border-radius: 20px;
-  background: linear-gradient(160deg, var(--teal) 0%, var(--teal-2) 60%, var(--teal-3) 100%);
-  color: #fff;
-  box-shadow: 0 30px 60px -38px rgb(10 70 73 / 0.85);
-}
-.bio__label {
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #b9e0db;
-}
-.bio__tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 0.9rem 0 0;
-  padding: 0;
-  list-style: none;
-  li {
-    padding: 0.45rem 0.9rem;
-    border-radius: 999px;
-    background: rgb(255 255 255 / 0.14);
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3);
-    font-weight: 700;
-  }
-}
-.bio__hl {
-  display: grid;
-  gap: 0.75rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  li {
-    display: grid;
-    gap: 0.2rem;
-    padding: 1rem 1.2rem 1rem 1.35rem;
-    border-radius: 16px;
-    background: var(--mint);
-    border-left: 4px solid var(--orange);
-  }
-  b {
+/* the facts again as bullet lists, like a hospital "Achievements / Milestones" page */
+.bio__list {
+  padding: 1.3rem 1.4rem 1.4rem;
+  border-radius: 18px;
+  background: var(--mint);
+  h3 {
+    font-size: 1.1rem;
     font-weight: 800;
     color: var(--teal);
   }
-  span {
-    font-size: var(--step-small);
-    color: var(--ink-soft);
+  ul {
+    display: grid;
+    gap: 0.55rem;
+    margin: 0.8rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    position: relative;
+    padding-left: 1.2rem;
     line-height: 1.5;
+    color: var(--ink);
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.55em;
+      width: 0.45rem;
+      height: 0.45rem;
+      border-radius: 50%;
+      background: var(--orange);
+    }
+  }
+}
+.bio__list--teal {
+  background: linear-gradient(160deg, var(--teal) 0%, var(--teal-2) 60%, var(--teal-3) 100%);
+  box-shadow: 0 30px 60px -38px rgb(10 70 73 / 0.85);
+  h3,
+  li {
+    color: #fff;
+  }
+  li {
+    font-weight: 700;
   }
 }
 
