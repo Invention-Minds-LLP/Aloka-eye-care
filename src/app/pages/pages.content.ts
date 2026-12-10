@@ -244,13 +244,14 @@ export const SURGERIES: SurgeryItem[] = [
 
 /* ---------- Gallery ---------- */
 
-export type AlbumId = 'clinic' | 'team' | 'equipment' | 'examination' | 'outcomes' | 'achievements';
+export type AlbumId = 'clinic' | 'team' | 'investigations' | 'services' | 'examination' | 'outcomes' | 'achievements';
 
 /** The four albums of the clinic's old gallery page (dralokaseyecare.com/gallery-2/). */
 export const ALBUMS: { id: AlbumId; title: string; lede: string }[] = [
-  { id: 'clinic', title: 'The clinic', lede: 'The building, the operation theatre, the investigations room, the optical store and the children’s play area.' },
+  { id: 'clinic', title: 'The clinic', lede: 'The building, the operation theatre and the children’s play area.' },
   { id: 'team', title: 'Dr. Aloka and the team', lede: 'Dr. Aloka Hedau and the people who look after you at the clinic.' },
-  { id: 'equipment', title: 'Equipment', lede: 'Diagnostic machines and services at the clinic.' },
+  { id: 'investigations', title: 'Investigations', lede: 'The tests done at the clinic, and the machines used for each.' },
+  { id: 'services', title: 'Clinics and services', lede: 'Contact lenses, low vision aids, vision therapy and the optical store.' },
   { id: 'examination', title: 'Eye examination', lede: 'Conditions Dr. Aloka sees and examines, from newborns to school children.' },
   { id: 'outcomes', title: 'Surgical outcomes', lede: 'Eyes before and after treatment, as published on the clinic’s website.' },
   { id: 'achievements', title: 'Talks and conferences', lede: 'Dr. Aloka presenting at national and international meetings.' },
@@ -273,8 +274,6 @@ export const GALLERY: GalleryPhoto[] = [
   { album: 'achievements', src: 'images/gallery/achievements/04.webp', thumb: 'images/gallery/achievements/04-sm.webp', w: 720, h: 1280, caption: "Presentation at the Khammam Ophthalmology Association" },
   { album: 'achievements', src: 'images/gallery/achievements/05.webp', thumb: 'images/gallery/achievements/05-sm.webp', w: 1050, h: 1400, caption: "Presenting at the World Congress of Paediatric Ophthalmology and Strabismus" },
   { album: 'achievements', src: 'images/gallery/achievements/06.webp', thumb: 'images/gallery/achievements/06-sm.webp', w: 960, h: 960, caption: "Presenting a talk at the All India Ophthalmology Conference" },
-  { album: 'achievements', src: 'images/gallery/achievements/07.webp', thumb: 'images/gallery/achievements/07-sm.webp', w: 980, h: 650, caption: "Presenting at the World Congress of Paediatric Ophthalmology and Strabismus" },
-  { album: 'achievements', src: 'images/gallery/achievements/08.webp', thumb: 'images/gallery/achievements/08-sm.webp', w: 960, h: 650, caption: "Presenting a talk at an ophthalmology conference" },
   { album: 'achievements', src: 'images/gallery/achievements/09.webp', thumb: 'images/gallery/achievements/09-sm.webp', w: 1400, h: 788, caption: "With Dr. Richard Hertle" },
   { album: 'outcomes', src: 'images/gallery/surgical-outcomes/01.webp', thumb: 'images/gallery/surgical-outcomes/01-sm.webp', w: 1400, h: 490, caption: "Before and after squint correction in an adult" },
   { album: 'outcomes', src: 'images/gallery/surgical-outcomes/02.webp', thumb: 'images/gallery/surgical-outcomes/02-sm.webp', w: 1400, h: 996, caption: "A boy with a squint, before treatment" },
@@ -324,24 +323,22 @@ GALLERY.unshift(
   c('clinic', 'building', ...L, 'The clinic’s building on 9th Phase Road, KPHB Phase 6'),
   c('clinic', 'ot-2', ...L, 'The operation theatre'),
   c('clinic', 'ot', ...L, 'The way into the operation theatre'),
-  c('clinic', 'investigations-room', ...L, 'The investigations room'),
   c('clinic', 'play-area', ...L, 'The children’s play area'),
-  c('clinic', 'opticals', ...L, 'The optical store'),
-  c('clinic', 'opticals-2', ...L, 'Checking the power of a pair of glasses'),
   c('team', 'dr-aloka', ...L, 'Dr. Aloka Hedau at her consultation desk'),
   c('team', 'me', ...P, 'Dr. Aloka Hedau'),
   c('team', 'team', ...L, 'Dr. Aloka with the clinic team'),
   c('team', 'me-2', ...P, 'Dr. Aloka Hedau'),
   c('team', 'dr-aloka-2', ...P, 'Dr. Aloka Hedau'),
-  c('team', 'team-1', ...L, 'The team at Dr. Aloka’s Eye Care'),
-  c('team', 'dr-aloka-3', ...P, 'Dr. Aloka Hedau'),
-  c('equipment', 'obm12', ...P, 'Pristine OBM 12, for measuring eye length and tracking myopia'),
-  c('equipment', 'topography', ...P, 'Sirius+ corneal topographer'),
-  c('equipment', 'a-scan', ...L, 'Ultrasound A-scan, measuring the length of the eye'),
-  c('equipment', 'fundus', ...L, 'Fundus photography of the back of the eye'),
-  c('equipment', 'contact-lens', 1366, 911, 'The contact lens clinic'),
-  c('equipment', 'low-vision', ...L, 'Low vision aids: hand and stand magnifiers'),
-  c('equipment', 'vision-therapy', ...P, 'A vision therapy session'),
+  c('investigations', 'investigations-room', ...L, 'Investigations room'),
+  c('investigations', 'obm12', ...P, 'Myopia management: Pristine OBM 12 measures eye length to track myopia'),
+  c('investigations', 'topography', ...P, 'Corneal topography: Sirius+ maps the front surface of the eye'),
+  c('investigations', 'a-scan', ...L, 'Ultrasound A-scan: measures the length of the eye'),
+  c('investigations', 'fundus', ...L, 'Fundus photography: pictures of the back of the eye'),
+  c('services', 'contact-lens', 1366, 911, 'Contact lens clinic'),
+  c('services', 'low-vision', ...L, 'Low vision services: hand and stand magnifiers'),
+  c('services', 'vision-therapy', ...P, 'Vision therapy'),
+  c('services', 'opticals', ...L, 'Opticals'),
+  c('services', 'opticals-2', ...L, 'Opticals: checking the power of a pair of glasses'),
   c('achievements', 'awards', ...L, 'Dr. Aloka’s awards and certificates'),
 );
 

@@ -200,55 +200,10 @@ export default class Home {
         });
       });
 
-    /* hero video: frames in images/hero-light/seq/ (0001.webp ...), drawn on a canvas by scroll position;
-       when the visitor stops scrolling she plays on her own (smile, turn to the slit lamp, hold, turn back) */
-    const seq = $<HTMLCanvasElement>('#seq');
+    /* hero portrait: a slow drift as the page scrolls (she moves up a little and the photo eases closer) */
     const poster = $('#poster');
     const stage = $('#stage');
-    const heroSpace = $('.hero__space');
-    let seqCtx: CanvasRenderingContext2D | null = null;
-    let seqFrames: HTMLImageElement[] = [];
-    let seqLast = -1;
-    let alive = true;
-    cleanups.push(() => (alive = false));
-    fetch('images/hero-light/seq/manifest.json')
-      .then((r) => (r.ok ? r.json() : null))
-      .then((m: { count: number; w: number; h: number; ext?: string } | null) => {
-        if (!alive || !m?.count) return;
-        for (let i = 1; i <= m.count; i++) {
-          const im = new Image();
-          im.decoding = 'async';
-          im.src = `images/hero-light/seq/${String(i).padStart(4, '0')}.${m.ext ?? 'webp'}`;
-          seqFrames.push(im);
-        }
-        seq.width = m.w;
-        seq.height = m.h;
-        seqCtx = seq.getContext('2d');
-        seqFrames[0].onload = () => {
-          seqLast = -1;
-          kick();
-        };
-      })
-      .catch(() => {});
-    const drawSeq = (p: number) => {
-      if (!seqCtx) return;
-      const n = seqFrames.length;
-      let i = Math.round(clamp(p) * (n - 1));
-      for (let d = 0; d < n; d++) {
-        const j = i - d;
-        if (j >= 0 && seqFrames[j].complete && seqFrames[j].naturalWidth) {
-          i = j;
-          break;
-        }
-      }
-      if (i === seqLast) return;
-      seqLast = i;
-      seqCtx.drawImage(seqFrames[i], 0, 0, seq.width, seq.height);
-    };
     let dp = 0;
-    let dT = 0;
-    let autoStart = 0;
-    let lastScroll = performance.now();
 
     /* photos drift a little inside their frames */
     const iPars = $$('[data-ipar]');
@@ -262,23 +217,11 @@ export default class Home {
       let moving = false;
       const sr = stage.getBoundingClientRect();
       if (sr.bottom > 0 && sr.top < VH) {
-        const spaceH = heroSpace.offsetHeight;
-        const scrollT = clamp(window.pageYOffset / (spaceH > 50 ? spaceH * 0.9 : VH * 0.5));
-        if (now - lastScroll > 1800) {
-          /* slow loop: smile 2.5s, turn to the slit lamp 4s, hold 3s, turn back 4s, pause 1s */
-          if (!autoStart) autoStart = now - (dp > 0.5 ? 6500 : 0);
-          const ph = (now - autoStart) % 14500;
-          dT = ph < 2500 ? 0 : ph < 6500 ? ease((ph - 2500) / 4000) : ph < 9500 ? 1 : ph < 13500 ? 1 - ease((ph - 9500) / 4000) : 0;
-        } else {
-          autoStart = 0;
-          dT = scrollT;
-        }
-        moving = true; /* keep ticking while the hero is on screen, so autoplay can start */
-        dp += (dT - dp) * (1 - Math.pow(1 - 0.14, f));
-        const zoom = `scale(${(1 + 0.05 * dp).toFixed(4)})`;
-        seq.style.transform = zoom;
-        poster.style.transform = zoom;
-        drawSeq(dp);
+        const dT = clamp(window.pageYOffset / (sr.height || VH));
+        const step = (dT - dp) * (1 - Math.pow(1 - 0.12, f));
+        dp += step;
+        if (Math.abs(dT - dp) > 0.0005) moving = true;
+        poster.style.transform = `translate3d(0,${(-4 * dp).toFixed(3)}%,0) scale(${(1 + 0.06 * dp).toFixed(4)})`;
       }
       iPars.forEach((im) => {
         const r = im.parentElement!.getBoundingClientRect();
@@ -291,10 +234,7 @@ export default class Home {
     const kick = () => {
       if (!raf) raf = requestAnimationFrame(frame);
     };
-    on(window, 'scroll', () => {
-      lastScroll = performance.now();
-      kick();
-    }, { passive: true });
+    on(window, 'scroll', kick, { passive: true });
     on(window, 'resize', () => {
       if (innerWidth !== VW || Math.abs(innerHeight - VH) > 140) VH = innerHeight;
       VW = innerWidth;

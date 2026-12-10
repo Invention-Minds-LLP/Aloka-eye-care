@@ -17,16 +17,17 @@ import { ALBUMS, AlbumId, GALLERY, GalleryPhoto } from '../pages.content';
  */
 const HIDDEN_ALBUMS: AlbumId[] = ['outcomes', 'examination'];
 const HIDDEN_PHOTOS = new Set(['02', '03', '04', '05', '09'].map((n) => `images/gallery/the-hospital/${n}.webp`));
-const PHOTOS = GALLERY.filter((p) => !HIDDEN_ALBUMS.includes(p.album) && !HIDDEN_PHOTOS.has(p.src));
-const SHOWN_ALBUMS = ALBUMS.filter((a) => PHOTOS.some((p) => p.album === a.id));
-
-const bySrc = (src: string) => PHOTOS.find((p) => p.src === src)!;
-/** The three photos in the hero's collage: the doctor, the operation theatre, the team. */
+const ALL = GALLERY.filter((p) => !HIDDEN_ALBUMS.includes(p.album) && !HIDDEN_PHOTOS.has(p.src));
+const bySrc = (src: string) => ALL.find((p) => p.src === src)!;
+/** The three photos in the hero's collage: Dr. Aloka, the operation theatre, the play area.
+ *  They are left out of the albums below, so no photo shows twice on the page. */
 const COLLAGE = [
   bySrc('images/clinic/me.webp'),
   bySrc('images/clinic/ot-2.webp'),
-  bySrc('images/clinic/team.webp'),
+  bySrc('images/clinic/play-area.webp'),
 ];
+const PHOTOS = ALL.filter((p) => !COLLAGE.includes(p));
+const SHOWN_ALBUMS = ALBUMS.filter((a) => PHOTOS.some((p) => p.album === a.id));
 
 @Component({
   selector: 'app-gallery',
