@@ -209,8 +209,22 @@
         </table>
         <p class="find__note">By appointment only.</p>
       </div>
-      <div class="map" appReveal style="--delay: 0.12s">
-        <iframe [src]="mapSrc" title="Map: Dr. Aloka's Eye Care, KPHB Phase 6, Kukatpally" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="find__media">
+        <figure class="building" appReveal style="--delay: 0.08s">
+          <img
+            srcset="images/clinic/building-sm.webp 720w, images/clinic/building.webp 1600w"
+            sizes="(max-width: 900px) 92vw, 46vw"
+            src="images/clinic/building-sm.webp"
+            alt="The clinic's building on 9th Phase Road: a glass-fronted block with a Lenskart store on the ground floor and the Dr. Aloka's Eye Care sign above"
+            width="720"
+            height="480"
+            loading="lazy"
+          />
+          <figcaption>Look for this building: Lenskart on the ground floor, the clinic on the third floor.</figcaption>
+        </figure>
+        <div class="map" appReveal style="--delay: 0.12s">
+          <iframe [src]="mapSrc" title="Map: Dr. Aloka's Eye Care, KPHB Phase 6, Kukatpally" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
       </div>
     </div>
   </section>

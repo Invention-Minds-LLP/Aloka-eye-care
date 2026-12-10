@@ -10,7 +10,7 @@
         </ol>
         <h1 id="gallery-title" appReveal>Inside Dr. Aloka's Eye Care</h1>
         <p class="page-hero__lede" appReveal style="--delay: 0.09s">
-          The clinic in KPHB Phase 6, Kukatpally, its equipment, and Dr. Aloka Hedau's talks at eye conferences in India and abroad.
+          The clinic in KPHB Phase 6, Kukatpally, Dr. Aloka Hedau and her team, the equipment, and her talks at eye conferences in India and abroad.
         </p>
         <div class="page-hero__actions" appReveal style="--delay: 0.18s">
           <a class="btn-book" [href]="clinic.bookingHref" target="_blank" rel="noopener">Book an appointment <app-icon name="arrow" /></a>
@@ -50,14 +50,12 @@
           <h2 class="section__title" [id]="a.id + '-title'" appReveal>{{ a.title }}</h2>
           <p class="album__lede" appReveal style="--delay: 0.09s">{{ a.lede }}</p>
         </header>
-        <ul class="grid" [class.grid--kit]="a.id === 'equipment'">
+        <ul class="grid">
           @for (p of a.photos; track p.src; let i = $index) {
             <li
               class="tile"
               [class.tile--lead]="size(i, a.photos.length) === 'lead'"
-              [class.tile--wide]="size(i, a.photos.length) === 'wide'"
-              [class.tile--kit]="a.id === 'equipment'"
-              appReveal
+              [class.tile--wide]="size(i, a.photos.length) === 'wide'"              appReveal
               [style.--delay]="(i % 3) * 0.09 + 's'"
             >
               <button type="button" class="tile__btn" (click)="show(p, $event)">

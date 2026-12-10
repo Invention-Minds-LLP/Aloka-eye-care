@@ -21,11 +21,11 @@ const PHOTOS = GALLERY.filter((p) => !HIDDEN_ALBUMS.includes(p.album) && !HIDDEN
 const SHOWN_ALBUMS = ALBUMS.filter((a) => PHOTOS.some((p) => p.album === a.id));
 
 const bySrc = (src: string) => PHOTOS.find((p) => p.src === src)!;
-/** The three photos in the hero's collage: the doctor, the operation theatre, a conference talk. */
+/** The three photos in the hero's collage: the doctor, the operation theatre, the team. */
 const COLLAGE = [
-  bySrc('images/gallery/the-hospital/01.webp'),
-  bySrc('images/gallery/the-hospital/08.webp'),
-  bySrc('images/gallery/achievements/06.webp'),
+  bySrc('images/clinic/me.webp'),
+  bySrc('images/clinic/ot-2.webp'),
+  bySrc('images/clinic/team.webp'),
 ];
 
 @Component({

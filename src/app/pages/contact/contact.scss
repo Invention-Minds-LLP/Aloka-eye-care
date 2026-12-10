@@ -481,6 +481,38 @@ a.way:hover {
   font-weight: 700;
   vertical-align: 0.1em;
 }
+.find__media {
+  display: grid;
+  gap: 1rem;
+}
+.building {
+  position: relative;
+  margin: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 30px 50px -34px rgb(10 70 73 / 0.7);
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    object-fit: cover;
+    object-position: 50% 45%;
+  }
+  figcaption {
+    position: absolute;
+    left: 0.8rem;
+    right: 0.8rem;
+    top: 0.8rem;
+    width: fit-content;
+    padding: 0.45rem 0.85rem;
+    border-radius: 8px;
+    background: rgb(255 255 255 / 0.94);
+    color: var(--ink);
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+}
 .find__note {
   margin-top: 0.75rem;
   font-size: var(--step-small);

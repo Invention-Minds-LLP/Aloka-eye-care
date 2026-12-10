@@ -104,8 +104,8 @@ export const SERVICES: ServiceItem[] = [
     id: 'myopia-clinic',
     title: 'Myopia Clinic',
     lead: 'Myopia (short-sightedness) that keeps getting worse can thin and damage the retina. The myopia clinic tracks it and works to slow it.',
-    image: 'images/blog/myopia-or-short-sightedness-in-children-4.webp',
-    imageAlt: 'A pair of glasses bringing a blurred garden into focus',
+    image: 'images/clinic/obm12-sm.webp',
+    imageAlt: 'The Pristine OBM 12 myopia machine at the clinic, beside a myopia poster',
     points: [
       'Glasses power and eye growth (axial length) measured over time on the Pristine OBM 12',
       'Corneal topography on the Sirius+, mapping the shape of the front of the eye',
@@ -117,8 +117,8 @@ export const SERVICES: ServiceItem[] = [
     id: 'low-vision-aids',
     title: 'Low vision aids',
     lead: 'For children and adults with poor vision, an assessment and the right aid can make everyday tasks easier. Children with cortical visual impairment (CVI) also get vision stimulation.',
-    image: 'images/services/low-vision.webp',
-    imageAlt: 'A boy with glasses at an eye-test instrument',
+    image: 'images/clinic/low-vision-sm.webp',
+    imageAlt: 'A hand magnifier and a stand magnifier enlarging printed text',
     points: [
       'Hand and stand magnifiers',
       'CCTV magnifiers and telescopes',
@@ -130,8 +130,8 @@ export const SERVICES: ServiceItem[] = [
     id: 'vision-therapy',
     title: 'Vision therapy',
     lead: 'Good vision needs both eyes to work together and send the brain one clear picture, for reading, 3D vision and coordination. Vision therapy trains that teamwork.',
-    image: 'images/services/vision-therapy.webp',
-    imageAlt: 'A close-up of an eye in front of an eye chart',
+    image: 'images/clinic/vision-therapy-sm.webp',
+    imageAlt: 'A vision therapy session at the clinic, in front of a screen of targets',
     points: [
       'For reading and learning difficulties, eye strain from screens, intermittent squint and lazy eye',
       'Starts with an orthoptic and binocularity assessment: stereoacuity, Worth 4 dot, convergence and accommodation',
@@ -244,12 +244,13 @@ export const SURGERIES: SurgeryItem[] = [
 
 /* ---------- Gallery ---------- */
 
-export type AlbumId = 'clinic' | 'equipment' | 'examination' | 'outcomes' | 'achievements';
+export type AlbumId = 'clinic' | 'team' | 'equipment' | 'examination' | 'outcomes' | 'achievements';
 
 /** The four albums of the clinic's old gallery page (dralokaseyecare.com/gallery-2/). */
 export const ALBUMS: { id: AlbumId; title: string; lede: string }[] = [
-  { id: 'clinic', title: 'The hospital', lede: 'The clinic, the operation theatre, and Dr. Aloka at work.' },
-  { id: 'equipment', title: 'Equipment', lede: 'Diagnostic machines at the clinic.' },
+  { id: 'clinic', title: 'The clinic', lede: 'The building, the operation theatre, the investigations room, the optical store and the children’s play area.' },
+  { id: 'team', title: 'Dr. Aloka and the team', lede: 'Dr. Aloka Hedau and the people who look after you at the clinic.' },
+  { id: 'equipment', title: 'Equipment', lede: 'Diagnostic machines and services at the clinic.' },
   { id: 'examination', title: 'Eye examination', lede: 'Conditions Dr. Aloka sees and examines, from newborns to school children.' },
   { id: 'outcomes', title: 'Surgical outcomes', lede: 'Eyes before and after treatment, as published on the clinic’s website.' },
   { id: 'achievements', title: 'Talks and conferences', lede: 'Dr. Aloka presenting at national and international meetings.' },
@@ -306,10 +307,43 @@ export const GALLERY: GalleryPhoto[] = [
   { album: 'examination', src: 'images/gallery/eye-examination/06.webp', thumb: 'images/gallery/eye-examination/06-sm.webp', w: 1172, h: 966, caption: "Head posture with nystagmus" },
   { album: 'examination', src: 'images/gallery/eye-examination/07.webp', thumb: 'images/gallery/eye-examination/07-sm.webp', w: 980, h: 650, caption: "Testing near focus with the RAF ruler" },
   { album: 'examination', src: 'images/gallery/eye-examination/08.webp', thumb: 'images/gallery/eye-examination/08-sm.webp', w: 788, h: 1400, caption: "An infant at an eye examination" },
-  // added at the end so the gallery hero's fixed indices (FAN) stay the same
-  { album: 'equipment', src: 'images/myopia/pristine-obm-12-900.webp', thumb: 'images/myopia/pristine-obm-12-520.webp', w: 900, h: 875, caption: "Pristine OBM 12, for measuring eye length and tracking myopia" },
-  { album: 'equipment', src: 'images/myopia/sirius-plus-topographer-1200.webp', thumb: 'images/myopia/sirius-plus-topographer-640.webp', w: 1200, h: 817, caption: "Sirius+ corneal topography" },
 ];
+
+/** The clinic's own photo shoot ("Hospital photos" Drive folder, supplied 2026-12-10). Shown before the older photos. */
+const c = (album: AlbumId, name: string, w: number, h: number, caption: string): GalleryPhoto => ({
+  album,
+  src: `images/clinic/${name}.webp`,
+  thumb: `images/clinic/${name}-sm.webp`,
+  w,
+  h,
+  caption,
+});
+const L = [1600, 1067] as const; // landscape
+const P = [1067, 1600] as const; // portrait
+GALLERY.unshift(
+  c('clinic', 'building', ...L, 'The clinic’s building on 9th Phase Road, KPHB Phase 6'),
+  c('clinic', 'ot-2', ...L, 'The operation theatre'),
+  c('clinic', 'ot', ...L, 'The way into the operation theatre'),
+  c('clinic', 'investigations-room', ...L, 'The investigations room'),
+  c('clinic', 'play-area', ...L, 'The children’s play area'),
+  c('clinic', 'opticals', ...L, 'The optical store'),
+  c('clinic', 'opticals-2', ...L, 'Checking the power of a pair of glasses'),
+  c('team', 'dr-aloka', ...L, 'Dr. Aloka Hedau at her consultation desk'),
+  c('team', 'me', ...P, 'Dr. Aloka Hedau'),
+  c('team', 'team', ...L, 'Dr. Aloka with the clinic team'),
+  c('team', 'me-2', ...P, 'Dr. Aloka Hedau'),
+  c('team', 'dr-aloka-2', ...P, 'Dr. Aloka Hedau'),
+  c('team', 'team-1', ...L, 'The team at Dr. Aloka’s Eye Care'),
+  c('team', 'dr-aloka-3', ...P, 'Dr. Aloka Hedau'),
+  c('equipment', 'obm12', ...P, 'Pristine OBM 12, for measuring eye length and tracking myopia'),
+  c('equipment', 'topography', ...P, 'Sirius+ corneal topographer'),
+  c('equipment', 'a-scan', ...L, 'Ultrasound A-scan, measuring the length of the eye'),
+  c('equipment', 'fundus', ...L, 'Fundus photography of the back of the eye'),
+  c('equipment', 'contact-lens', 1366, 911, 'The contact lens clinic'),
+  c('equipment', 'low-vision', ...L, 'Low vision aids: hand and stand magnifiers'),
+  c('equipment', 'vision-therapy', ...P, 'A vision therapy session'),
+  c('achievements', 'awards', ...L, 'Dr. Aloka’s awards and certificates'),
+);
 
 /* ---------- FAQ ---------- */
 
