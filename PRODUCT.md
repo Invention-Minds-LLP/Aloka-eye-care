@@ -68,7 +68,7 @@ These are design assumptions drawn from the brief and the clinic's own content, 
 - Families decide together; grandparents' views matter. A published testimonial describes kids, mother and mother-in-law all consulting.
 - Myths such as "squint is lucky" or "it will correct itself" are common enough that the clinic's FAQ addresses them.
 - Parents fear surgery, pain and scars; the FAQ answers pain, scarring and age.
-- Trust grows through credentials and familiar hospital names (Rainbow, Apollo Cradle, Little Star, Win Vision).
+- Trust grows through credentials, training and her own clinic. Do not name other hospitals: the doctor asked (2026-12-10) for all hospital affiliations to be removed from the site.
 - Phone and WhatsApp are preferred over forms. Directions are given by landmark ("near Forum Srujana Mall").
 - Hyderabad is multilingual (Telugu, Hindi/Dakhini, English). Saturday opening matters to working parents.
 

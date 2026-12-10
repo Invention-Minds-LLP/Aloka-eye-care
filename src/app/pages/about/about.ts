@@ -10,7 +10,7 @@ import { Rings } from '../../shared/rings';
 import { SiteFooter } from '../../shared/site-footer';
 import { PageBar } from '../blog/page-bar';
 import { CLINIC, VOICES } from '../home/home.content';
-import { AFFILIATIONS, BIO, BIO_LISTS, JOURNEY } from '../pages.content';
+import { BIO, BIO_LISTS, JOURNEY } from '../pages.content';
 
 @Component({
   selector: 'app-about',
@@ -24,7 +24,6 @@ export default class About {
   protected readonly journey = JOURNEY;
   protected readonly bio = BIO;
   protected readonly bioLists = BIO_LISTS;
-  protected readonly affiliations = AFFILIATIONS;
   protected readonly voices = VOICES;
   /** 0..1, how far the career line has drawn. */
   protected readonly drawn = signal(0);

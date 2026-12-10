@@ -103,18 +103,8 @@
 
   <section class="section section--mint" aria-labelledby="work-title">
     <div class="wrap">
-      <span class="eyebrow" appReveal>Affiliations</span>
-      <h2 id="work-title" class="section__title" appReveal style="--delay: 0.09s">Hospitals families already know</h2>
-      <p class="section__lede" appReveal style="--delay: 0.18s">
-        Alongside her own clinic in KPHB, Kukatpally, Dr. Aloka is affiliated with these Hyderabad hospitals.
-      </p>
-      <ul class="hospitals">
-        @for (a of affiliations; track a; let i = $index) {
-          <li appReveal [style.--delay]="i * 0.09 + 's'">
-            <span class="hospitals__ic"><app-lea [shape]="i % 2 ? 'circle' : 'house'" /></span>{{ a }}
-          </li>
-        }
-      </ul>
+      <span class="eyebrow" appReveal>At a glance</span>
+      <h2 id="work-title" class="section__title" appReveal style="--delay: 0.09s">Teaching, research and outreach</h2>
 
       <dl class="facts">
         <div appReveal>

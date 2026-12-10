@@ -191,10 +191,6 @@ export const TRUST = [
     body: 'DNB and fellowship at Aravind Eye Hospital, Madurai; observerships with Dr. Richard Hertle and at Great Ormond Street, London.',
   },
   {
-    title: 'Names you already trust',
-    body: 'Affiliated with Rainbow Hospitals, Apollo Cradle, Little Star Children’s Hospital and Win Vision Eye Hospitals.',
-  },
-  {
     title: 'Therapy first, surgery only when it’s right',
     body: 'Non-surgical care for squint comes first where it can work: vision therapy and orthoptic exercises. Surgery is advised when it is needed.',
   },

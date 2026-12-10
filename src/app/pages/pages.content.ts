@@ -87,7 +87,6 @@ export const JOURNEY = [
   },
 ] as const;
 
-export const AFFILIATIONS = ['Rainbow Hospitals', 'Little Star Children’s Hospital', 'Apollo Cradle', 'Win Vision Eye Hospitals'] as const;
 
 export interface ServiceItem {
   id: string;
